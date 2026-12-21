@@ -1,0 +1,8 @@
+{
+  "profile": "stress",
+  "mode": "--full",
+  "groups": 3,
+  "origin": "http://127.0.0.1:9095",
+  "localFixture": true,
+  "startMs": 1797790028570
+}

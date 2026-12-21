@@ -1,0 +1,26 @@
+{
+  "name": "booking-qa",
+  "private": true,
+  "version": "1.0.0",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.20.8",
+    "allure": "^3.33.0",
+    "allure-playwright": "^3.16.0",
+    "csv-parse": "^6.2.1",
+    "playwright-bdd": "^10.0.0",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "check": "tsc && bddgen && playwright test --list --reporter=list",
+    "test": "bddgen && playwright test",
+    "test:api": "npm test -- --project=api",
+    "test:ui": "npm test -- --project=ui",
+    "report": "allure generate allure-results --clean",
+    "report:open": "allure open allure-report --host 127.0.0.1",
+    "perf": "node performance/run.mjs",
+    "perf:report": "node performance/utils/report.mjs",
+    "perf:check": "node --test performance/utils/*.test.mjs"
+  }
+}

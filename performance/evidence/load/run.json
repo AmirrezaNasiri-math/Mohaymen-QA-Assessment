@@ -1,0 +1,8 @@
+{
+  "profile": "load",
+  "mode": "--full",
+  "groups": 1,
+  "origin": "http://127.0.0.1:9095",
+  "localFixture": true,
+  "startMs": 1797789004734
+}

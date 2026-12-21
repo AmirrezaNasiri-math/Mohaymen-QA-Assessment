@@ -1,0 +1,6 @@
+{
+  "maxErrorPercentExclusive": 1,
+  "p95Ms": { "load": 1000, "stress": 2000 },
+  "recovery": { "maxP95Ratio": 1.2, "p95ToleranceMs": 5, "minThroughputRatio": 0.9 },
+  "minThroughputGrowth": 0.05
+}
