@@ -4,13 +4,36 @@ Playwright runs English Gherkin scenarios through playwright-bdd. Test data
 and browser contexts are isolated per scenario. The UI and API projects have
 separate feature roots, step registries and base URLs.
 
-## Run locally
+## Quick start
 
-Use Node.js 22.18+ and Google Chrome. Install dependencies with `npm ci`.
-For bundled Chromium run `npx playwright install chromium` and set
-`BROWSER_CHANNEL=chromium`. Linux desktop runs are headed by default.
-Set `HEADLESS=true` to run without a window. Override `BOOKING_BASE_URL`
-or `API_BASE_URL` in the shell to target a compatible test environment.
+Install Node.js 22.18 or later (with npm) and Google Chrome. Clone the
+repository or extract the GitHub ZIP. Open a terminal in the project folder
+that contains `package.json`, then run these commands in order.
+
+```sh
+npm ci --include=dev
+npm run check
+npm test
+```
+
+Run the install step on each fresh copy before running tests. It uses
+`package-lock.json` to install the pinned versions into the local
+`node_modules/` directory, which Git ignores. The test tools, including
+`bddgen` and `tsc`, are development dependencies. If you see
+`bddgen: not found` or `tsc: not found`, rerun the install command above
+from the project folder.
+
+If you use Playwright's Chromium instead of Google Chrome, run these
+commands after installing the npm dependencies.
+
+```sh
+npx playwright install chromium
+BROWSER_CHANNEL=chromium npm test
+```
+
+Linux desktop runs are headed by default. Set `HEADLESS=true` to run
+without a window. Override `BOOKING_BASE_URL` or `API_BASE_URL` in the
+shell to target a compatible test environment.
 
 | Command | Scope |
 | --- | --- |
